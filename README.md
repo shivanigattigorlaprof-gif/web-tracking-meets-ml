@@ -2,75 +2,122 @@
 
 ### 📘 Introduction
 
-The hospitality industry thrives on online bookings, making it an ideal space to apply machine learning for optimizing conversion rates. However, while hotel websites attract thousands of visitors daily, not all of them convert into bookings.
+The hospitality industry thrives on online bookings, making it a key domain for applying **machine learning** to improve conversion rates.
+However, hotel websites often attract many visitors who never complete a booking. This project focuses on predicting which visitors are **most likely to book** by analyzing **web tracking data** such as visit frequency, number of page views, and offer categories viewed.
 
-This project aims to **predict which visitors are most likely to book** by analyzing web tracking data — including site visits, page views, and offer categories. Using this information, we can uncover valuable behavioral insights to refine marketing strategies and improve booking efficiency.
-
-Beyond prediction, this project emphasizes **fairness and bias mitigation**. By exploring how different classification algorithms perform and how model decisions vary across segments, we aim to build not only an accurate but also an equitable predictive model.
+Beyond simple prediction, the project emphasizes **fairness and bias mitigation**, ensuring that models make equitable predictions across different user behaviors and segments.
 
 ---
 
-### 🎯 Objectives
+### 🎯 Project Objectives
 
-* Analyze visitor web tracking data to uncover booking behavior patterns.
-* Build and compare multiple **classification models** for booking prediction.
-* Evaluate model performance using metrics such as accuracy, precision, recall, and AUC.
-* **Detect and mitigate bias** in both the data and model outcomes.
-* Visualize decision boundaries to understand underfitting or overfitting tendencies.
+* Analyze visitor web activity to uncover **booking behavior patterns**.
+* Develop and evaluate multiple **classification models** to predict booking likelihood.
+* Perform **exploratory data analysis (EDA)** to understand visitor intent and engagement.
+* Visualize **decision boundaries** and identify underfitting or overfitting tendencies.
+* Implement **bias detection and mitigation** techniques to ensure fair predictions.
 
 ---
 
 ### 🧩 Dataset Overview
 
-The dataset contains anonymized visitor-level tracking information from a sports hotel website, featuring:
+The dataset represents **anonymized web tracking data** from a sports hotel booking website, containing features such as:
 
-* **Number of site visits**
-* **Page views per session**
-* **Offer categories viewed**
-* **Booking status (target variable)**
+* Number of site visits
+* Number of pages viewed
+* Offer categories viewed
+* Booking outcome (target variable)
+
+This behavioral dataset allows us to connect digital interactions with real-world booking intentions.
 
 ---
 
 ### 🧠 Methodology
 
-1. **Data Preprocessing:** Cleaning, feature engineering, and encoding categorical variables.
-2. **Exploratory Data Analysis (EDA):** Visualizing visitor behavior and correlations.
-3. **Model Training:** Implementing logistic regression, decision trees, random forests, and SVMs.
-4. **Bias Analysis:** Investigating model fairness and identifying any skewed predictions.
-5. **Model Evaluation:** Comparing performance using multiple classification metrics.
-6. **Visualization:** Plotting decision boundaries using simplified two-feature models (e.g., visits vs. page views).
+#### 1. Data Preprocessing
+
+* Handling missing values and encoding categorical features.
+* Normalization of continuous variables for fair comparison between models.
+
+#### 2. Exploratory Data Analysis (EDA)
+
+* Insights into **visitor behavior patterns**: most users browse more than they book.
+* **Popular sports categories**: Running emerged as the most viewed, reflecting audience trends.
+* Visual exploration of variable relationships using pairplots, histograms, and correlation matrices.
+
+#### 3. Model Building
+
+* Implemented multiple **classification algorithms** including:
+
+  * Logistic Regression
+  * Decision Tree Classifier
+  * Random Forest Classifier
+  * Support Vector Machine (SVM)
+* Evaluated model performance using **accuracy, precision, recall, F1-score,** and **ROC-AUC**.
+
+#### 4. Bias and Fairness Evaluation
+
+* Checked for biases in model predictions and data distributions.
+* Explored the impact of individual features on predicted outcomes.
+* Investigated overfitting/underfitting using simplified two-feature models (visits vs. page views).
+
+#### 5. Visualization
+
+* **Decision boundary plots** to show classifier separation and performance.
+* **Feature importance visualizations** to highlight key predictive factors.
 
 ---
 
-### 📊 Key Insights
+### 📊 Key Findings
 
-* Visitor engagement metrics (frequency of visits, number of page views) are strong predictors of booking intent.
-* Certain offer categories may inadvertently bias model predictions.
-* Simpler models help interpret how features interact, providing transparency in decision-making.
+* Frequent site visits and high page engagement strongly correlate with booking intent.
+* Certain offer categories introduce subtle **biases** influencing prediction accuracy.
+* Simpler models (e.g., logistic regression) provide more interpretable insights, while ensemble models achieve higher accuracy.
 
 ---
 
-### ⚖️ Fairness & Bias Mitigation
+### ⚖️ Fairness and Bias Mitigation
 
-The project integrates bias detection techniques to ensure that model predictions do not unfairly disadvantage specific visitor groups. Techniques such as feature importance analysis and fairness metrics are applied to evaluate and adjust model behavior.
+This study incorporates fairness considerations to ensure unbiased decision-making.
+By visualizing and comparing model predictions, potential disparities were identified and addressed through:
+
+* Balanced data sampling
+* Feature sensitivity analysis
+* Transparent interpretation of decision boundaries
 
 ---
 
 ### 🛠️ Tech Stack
 
-* **Languages:** Python
-* **Libraries:** pandas, scikit-learn, matplotlib, seaborn, numpy
-* **Visualization:** Plotly, seaborn
-* **Notebook:** Jupyter / Google Colab
+* **Language:** Python
+* **Environment:** Jupyter Notebook
+* **Libraries:**
+
+  * Data Handling: `pandas`, `numpy`
+  * Visualization: `matplotlib`, `seaborn`, `plotly`
+  * Machine Learning: `scikit-learn`
+  * Fairness Evaluation: Custom statistical and visualization techniques
 
 ---
 
-### 📈 Results & Future Work
+### 📈 Results
 
-The models demonstrate strong predictive performance while maintaining fairness. Future improvements include incorporating **deep learning models**, **real-time tracking data**, and **A/B testing frameworks** for continuous optimization.
+* The best-performing model achieved strong accuracy and generalization.
+* Bias mitigation steps improved fairness metrics without significantly reducing performance.
+* Visual comparisons highlighted that some models, though accurate, were more prone to overfitting visitor patterns.
+
+---
+
+### 🚀 Future Work
+
+* Integrate real-time visitor tracking for live booking prediction.
+* Incorporate deep learning architectures (e.g., Neural Networks) for complex pattern detection.
+* Expand fairness evaluation using frameworks such as `AIF360` or `Fairlearn`.
 
 ---
 
 ### 📚 Conclusion
 
-This project bridges web analytics and ethical machine learning by revealing booking patterns in sports hotels while mitigating algorithmic bias. It showcases how data-driven decision-making can be both **strategic and socially responsible**.
+This project bridges **web analytics** and **ethical machine learning**, revealing valuable booking insights for sports hotels while ensuring fairness and transparency. It demonstrates how **data-driven predictions** can enhance business outcomes responsibly.
+
+---
